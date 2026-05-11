@@ -1,0 +1,8 @@
+# Opção 1: Create React App (Recomendado)
+npx create-react-app brasas-burgues
+cd brasas-burgues
+
+# Opção 2: Vite (Mais rápido)
+npm create vite@latest brasas-burgues -- --template react
+cd brasas-burgues
+npm install

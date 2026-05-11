@@ -1,0 +1,9 @@
+# 1. Inicializar Git
+git init
+git add .
+git commit -m "🚀 Brasas Burgues Web App Completa - v1.0.0"
+
+# 2. Criar repositório no GitHub e conectar
+git remote add origin https://github.com/SEU_USERNAME/brasas-burgues.git
+git branch -M main
+git push -u origin main

@@ -1,0 +1,97 @@
+import React, { useState } from 'react';
+import { useCart } from '../hooks/useCart';
+
+const AdminPanel = () => {
+  const { cart } = useCart();
+  const [activeTab, setActiveTab] = useState('orders');
+
+  const orders = [
+    { id: '#001', customer: 'João Silva', total: 89.90, status: 'preparing', time: '14:32' },
+    { id: '#002', customer: 'Maria Santos', total: 67.50, status: 'delivered', time: '14:25' },
+  ];
+
+  return (
+    <div className="min-h-screen pt-20">
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-black mb-4 bg-gradient-to-r from-burgues-yellow to-burgues-orange bg-clip-text text-transparent">
+            Painel Administrativo
+          </h1>
+          <p className="text-xl text-gray-300">Gerencie pedidos e estoque em tempo real</p>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Stats */}
+          <div className="lg:col-span-1 space-y-6">
+            <div className="bg-burgues-gray/50 p-8 rounded-2xl">
+              <h3 className="text-2xl font-bold mb-4">Hoje</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between">
+                  <span>Pedidos</span>
+                  <span className="font-black text-2xl text-burgues-yellow">12</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Faturamento</span>
+                  <span className="font-black text-2xl text-burgues-yellow">R$ 1.245,80</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Clientes</span>
+                  <span className="font-black text-2xl text-burgues-yellow">42</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-burgues-gray/50 p-6 rounded-2xl">
+              <h4 className="font-bold mb-4">Imprimir Pedidos</h4>
+              <button className="w-full py-3 bg-burgues-red hover:bg-burgues-yellow text-white font-bold rounded-xl transition-all">
+                🖨️ Imprimir Cozinha
+              </button>
+            </div>
+          </div>
+
+          {/* Orders */}
+          <div className="lg:col-span-2">
+            <div className="bg-burgues-gray/50 rounded-2xl p-8">
+              <div className="flex space-x-4 mb-8 border-b border-burgues-gray/50 pb-6">
+                <button 
+                  onClick={() => setActiveTab('orders')}
+                  className={`font-bold py-2 px-6 rounded-xl ${activeTab === 'orders' ? 'bg-burgues-red text-white shadow-lg' : 'text-gray-300 hover:text-burgues-yellow'}`}
+                >
+                  Pedidos ({orders.length})
+                </button>
+                <button 
+                  onClick={() => setActiveTab('inventory')}
+                  className={`font-bold py-2 px-6 rounded-xl ${activeTab === 'inventory' ? 'bg-burgues-red text-white shadow-lg' : 'text-gray-300 hover:text-burgues-yellow'}`}
+                >
+                  Estoque
+                </button>
+              </div>
+
+              {activeTab === 'orders' && (
+                <div className="space-y-4">
+                  {orders.map(order => (
+                    <div key={order.id} className="p-6 bg-burgues-dark/50 rounded-xl border-l-4 border-burgues-yellow hover:shadow-xl transition-all">
+                      <div className="flex justify-between items-start mb-4">
+                        <h4 className="text-xl font-black">{order.id}</h4>
+                        <span className="px-4 py-2 bg-gradient-to-r from-burgues-yellow to-burgues-orange text-black font-bold rounded-full text-sm">
+                          {order.status === 'preparing' ? '👨‍🍳 Preparando' : '✅ Entregue'}
+                        </span>
+                      </div>
+                      <div className="flex justify-between text-lg">
+                        <span>{order.customer}</span>
+                        <span className="font-black text-burgues-yellow">R$ {order.total}</span>
+                      </div>
+                      <div className="text-sm text-gray-400 mt-2">{order.time}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AdminPanel;

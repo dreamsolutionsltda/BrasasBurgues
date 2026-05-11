@@ -1,0 +1,32 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        'burgues-dark': '#1a1a1a',
+        'burgues-gray': '#2d2d2d',
+        'burgues-red': '#ff4444',
+        'burgues-yellow': '#ffd700',
+        'burgues-orange': '#ff8c00',
+      },
+      animation: {
+        'glow': 'glow 0.3s ease-in-out',
+        'float': 'float 3s ease-in-out infinite',
+        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
+      keyframes: {
+        glow: {
+          '0%': { boxShadow: '0 0 5px #ffd70040' },
+          '50%': { boxShadow: '0 0 20px #ffd70080, 0 0 30px #ff444440' },
+          '100%': { boxShadow: '0 0 5px #ffd70040' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        }
+      }
+    },
+  },
+  plugins: [],
+}
